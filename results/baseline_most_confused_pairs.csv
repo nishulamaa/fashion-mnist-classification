@@ -1,0 +1,11 @@
+actual_category,predicted_category,count
+Shirt,T-shirt/top,106
+Coat,Pullover,69
+T-shirt/top,Shirt,63
+Shirt,Pullover,61
+Shirt,Coat,60
+Pullover,Shirt,46
+Coat,Shirt,43
+Coat,Dress,36
+Shirt,Dress,34
+Pullover,Coat,29

@@ -1,0 +1,2 @@
+model,parameters,epochs,learning_rate,batch_size,best_validation_accuracy
+baseline,421834,10,0.001,128,0.9248333333333333

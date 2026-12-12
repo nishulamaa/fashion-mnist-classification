@@ -1,0 +1,11 @@
+actual_category,predicted_category,count
+Shirt,T-shirt/top,97
+T-shirt/top,Shirt,87
+Shirt,Coat,73
+Pullover,Shirt,50
+Pullover,Coat,50
+Shirt,Pullover,48
+Coat,Shirt,47
+Dress,Shirt,38
+Ankle boot,Sneaker,33
+Coat,Pullover,31
