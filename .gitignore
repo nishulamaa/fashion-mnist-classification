@@ -4,5 +4,14 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .pytest_cache/
+<<<<<<< HEAD
 .DS_Store
 data/raw/
+=======
+data/raw/
+models/*.pth
+results/*.png
+results/*.txt
+results/*.csv
+.DS_Store
+>>>>>>> 0531e8a38af595cb4b44dcd89a0f6ca0999d07e4

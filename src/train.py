@@ -33,8 +33,11 @@ def train_one(name, model, train_loader, val_loader, device, epochs, lr):
     criterion = nn.CrossEntropyLoss()
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
     history = {"train_loss": [], "val_loss": [], "train_accuracy": [], "val_accuracy": []}
+<<<<<<< HEAD
     best_val_accuracy = -1.0
     best_state = None
+=======
+>>>>>>> 0531e8a38af595cb4b44dcd89a0f6ca0999d07e4
     for epoch in range(epochs):
         model.train(); running_loss = 0.0; seen = 0
         for x, y in train_loader:
@@ -59,6 +62,7 @@ def train_one(name, model, train_loader, val_loader, device, epochs, lr):
             ("train_accuracy", train_acc), ("val_accuracy", val_acc)
         ]: history[key].append(value)
         print(f"{name} | Epoch {epoch+1}/{epochs} | train loss {train_loss:.4f} | val loss {val_loss:.4f} | train acc {train_acc:.4f} | val acc {val_acc:.4f}")
+<<<<<<< HEAD
         if val_acc > best_val_accuracy:
             best_val_accuracy = val_acc
             best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
@@ -69,6 +73,11 @@ def train_one(name, model, train_loader, val_loader, device, epochs, lr):
         "model_name": name, "model_state_dict": model.state_dict(),
         "history": history, "epochs": epochs, "learning_rate": lr,
         "best_validation_accuracy": best_val_accuracy
+=======
+    checkpoint = {
+        "model_name": name, "model_state_dict": model.state_dict(),
+        "history": history, "epochs": epochs, "learning_rate": lr
+>>>>>>> 0531e8a38af595cb4b44dcd89a0f6ca0999d07e4
     }
     torch.save(checkpoint, MODELS / f"{name}_model.pth")
     with open(RESULTS / f"{name}_history.json", "w") as f: json.dump(history, f, indent=2)
@@ -85,13 +94,21 @@ def main():
     set_seed(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print("Device:", device)
+<<<<<<< HEAD
     # Recreate loaders with the same seed for each model: same split and batch order.
+=======
+    # One shared split and loaders are created once for both models.
+    train_loader, val_loader, _ = make_loaders(args.batch_size, args.seed)
+>>>>>>> 0531e8a38af595cb4b44dcd89a0f6ca0999d07e4
     models = {"baseline": BaselineCNN, "modified": ModifiedCNN}
     names = ["baseline", "modified"] if args.model == "both" else [args.model]
     histories, rows = {}, []
     for name in names:
         set_seed(args.seed)
+<<<<<<< HEAD
         train_loader, val_loader, _ = make_loaders(args.batch_size, args.seed)
+=======
+>>>>>>> 0531e8a38af595cb4b44dcd89a0f6ca0999d07e4
         model = models[name]().to(device)
         history, params = train_one(name, model, train_loader, val_loader, device, args.epochs, args.lr)
         histories[name] = history

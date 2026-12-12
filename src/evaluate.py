@@ -64,6 +64,7 @@ def main():
         fig2.savefig(ROOT / "results" / f"{name}_misclassified_examples.png", dpi=160)
         plt.close(fig2)
         print(f"\n{name.upper()} official test classification report:\n{report}")
+<<<<<<< HEAD
         totals = cm.sum(axis=1)
         class_acc = np.divide(cm.diagonal(), totals, out=np.zeros(10, dtype=float), where=totals != 0)
         print("Per-category test accuracy (lowest first):")
@@ -79,6 +80,12 @@ def main():
             writer = csv.writer(f)
             writer.writerow(["actual_category", "predicted_category", "count"])
             writer.writerows([[actual, predicted, count] for count, actual, predicted in top_pairs])
+=======
+        pairs = [(cm[i, j], CLASS_NAMES[i], CLASS_NAMES[j]) for i in range(10) for j in range(10) if i != j]
+        print("Most confused actual -> predicted pairs:")
+        for count, actual, predicted in sorted(pairs, reverse=True)[:5]:
+            print(f"  {actual} -> {predicted}: {count}")
+>>>>>>> 0531e8a38af595cb4b44dcd89a0f6ca0999d07e4
     fig.tight_layout(); fig.savefig(ROOT / "results" / "confusion_matrices.png", dpi=160); plt.close(fig)
 
 if __name__ == "__main__": main()

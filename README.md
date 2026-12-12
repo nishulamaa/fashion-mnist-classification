@@ -2,11 +2,14 @@
 
 A reproducible PyTorch project comparing two CNNs on Fashion-MNIST.
 
+<<<<<<< HEAD
 ## Student Information
 Name: Tamang Nischala
 Student Id: 2024891095
 Course: Computer Vision
 
+=======
+>>>>>>> 0531e8a38af595cb4b44dcd89a0f6ca0999d07e4
 ## Research question
 Does adding one convolutional block improve Fashion-MNIST classification when the data split, preprocessing, optimizer, learning rate, batch size, epochs, and evaluation procedure are held constant?
 
@@ -15,7 +18,11 @@ Does adding one convolutional block improve Fashion-MNIST classification when th
 - **Modified:** three convolutional blocks (the single main architecture change).
 - Both models use the same deterministic training/validation split from the official training set.
 - The official Fashion-MNIST test set is loaded separately and is evaluated only after model selection/training is complete. Do not use it to tune hyperparameters.
+<<<<<<< HEAD
 - Both models use the same training settings, random seed, deterministic split, and deterministic minibatch order. The added block changes parameter count and representational depth; report parameter counts as context.
+=======
+- Both models use the same training settings and random seed. The added block changes parameter count and representational depth; report parameter counts as context.
+>>>>>>> 0531e8a38af595cb4b44dcd89a0f6ca0999d07e4
 
 ## Quick start
 
@@ -54,11 +61,14 @@ Evaluate on the **official test set** after training:
 python -m src.evaluate --model both
 ```
 
+<<<<<<< HEAD
 Save a sample grid showing all ten categories:
 ```bash
 python -m src.dataset_samples
 ```
 
+=======
+>>>>>>> 0531e8a38af595cb4b44dcd89a0f6ca0999d07e4
 Generate learned filters and feature maps:
 ```bash
 python -m src.visualize --model both
@@ -110,6 +120,9 @@ Add your professor through GitHub repository **Settings → Collaborators**. Com
 
 ## Limitations
 The project does not include trained weights. Run the training command to create `.pth` files. Results are not fabricated; all graphs and metrics are generated from your actual runs.
+<<<<<<< HEAD
 
 
 See [NEXT_STEPS.md](NEXT_STEPS.md) for the final run order, generated artifacts, GitHub collaboration instructions, and demo explanation.
+=======
+>>>>>>> 0531e8a38af595cb4b44dcd89a0f6ca0999d07e4
