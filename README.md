@@ -3,8 +3,11 @@
 A reproducible PyTorch project comparing two CNNs on Fashion-MNIST.
 
 ## Student Information
+
 Name: Tamang Nischala
+
 Student Id: 2024891095
+
 Course: Computer Vision
 
 
