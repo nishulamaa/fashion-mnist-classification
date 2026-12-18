@@ -6,7 +6,7 @@ import json
 import random
 from pathlib import Path
 
-import numpy as nadd
+import numpy as np
 import torch
 import torch.nn as nn
 import matplotlib.pyplot as plt
@@ -30,6 +30,8 @@ def set_seed(seed):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
 
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(seed)
@@ -135,7 +137,9 @@ def train_one(
 
                 val_loss_sum += loss.item() * y.size(0)
                 val_seen += y.size(0)
-
+    
+        if val_seen == 0:
+            raise ValueError("Validation dataset is empty")
         val_loss = val_loss_sum / val_seen
 
         # -------------------------
